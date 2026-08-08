@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYO AI VIDEO</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0f19;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #252b3a;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #7c5cff;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 20px 0 30px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #aab1c5;
+      font-size: 15px;
+    }
+
+    .card {
+      background: #131927;
+      border: 1px solid #272e40;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-weight: bold;
+    }
+
+    textarea,
+    select,
+    input {
+      width: 100%;
+      background: #0c111d;
+      color: white;
+      border: 1px solid #343c51;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      height: 130px;
+      resize: none;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .generate {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #7c5cff;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .generate:active {
+      transform: scale(0.98);
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: #0c111d;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .result p {
+      color: #aab1c5;
+      margin-bottom: 10px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .nav button {
+      background: #1b2232;
+      color: white;
+      border: 1px solid #343c51;
+      padding: 10px 15px;
+      border-radius: 9px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #697287;
+      padding: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="logo">MYO <span>AI VIDEO</span></div>
+  </div>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>🎬 AI Video Generator</h1>
+      <p>မြန်မာ / English နှစ်မျိုးလုံး အသုံးပြုနိုင်ပါသည်</p>
+    </div>
+
+    <div class="card">
+
+      <label>📝 Story / Prompt</label>
+
+      <textarea id="prompt"
+        placeholder="သင့် Video အကြောင်းရေးပါ...
+Example: A family of birds facing a powerful storm together..."></textarea>
+
+      <label>🎨 Video Style</label>
+
+      <select id="style">
+        <option>2D Storybook</option>
+        <option>Cinematic</option>
+        <option>Anime</option>
+        <option>Realistic</option>
+      </select>
+
+      <div class="row">
+
+        <div>
+          <label>⏱️ Duration</label>
+          <select id="duration">
+            <option value="10">10 seconds</option>
+          </select>
+        </div>
+
+        <div>
+          <label>📐 Aspect Ratio</label>
+          <select id="ratio">
+            <option>9:16</option>
+            <option>16:9</option>
+            <option>1:1</option>
+          </select>
+        </div>
+
+      </div>
+
+      <label>🖼️ Image (Optional)</label>
+      <input type="file" accept="image/*">
+
+      <button class="generate" onclick="generateVideo()">
+        ✨ Generate Video
+      </button>
+
+      <div class="result" id="result">
+        <h3>⏳ Generating...</h3>
+        <p id="status">Preparing your 10-second video...</p>
+      </div>
+
+    </div>
+
+    <div class="nav">
+      <button>🇲🇲 မြန်မာ</button>
+      <button>🇬🇧 English</button>
+      <button>📂 My Videos</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 MYO AI VIDEO
+  </div>
+
+  <script>
+    function generateVideo() {
+
+      const prompt = document.getElementById("prompt").value.trim();
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      if (!prompt) {
+        alert("ကျေးဇူးပြုပြီး Video Prompt ရေးပါ။");
+        return;
+      }
+
+      result.style.display = "block";
+
+      let progress = 0;
+
+      const timer = setInterval(function () {
+
+        progress += 20;
+
+        status.innerText =
+          "Generating your 10-second video... " + progress + "%";
+
+        if (progress >= 100) {
+
+          clearInterval(timer);
+
+          result.innerHTML = `
+            <h3>✅ Demo Complete!</h3>
+            <p>
+              10-second video generation system is ready.
+            </p>
+            <p>
+              AI Video API will be connected in the next step.
+            </p>
+          `;
+        }
+
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
